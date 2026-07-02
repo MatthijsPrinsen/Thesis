@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thesis Reading List — Assessment Validity in the Age of AI</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; background: #f5f4f0; color: #1a1a18; padding: 1.5rem; }
+h1 { font-size: 18px; font-weight: 500; margin-bottom: 3px; }
+.subtitle { font-size: 13px; color: #5f5e5a; margin-bottom: 1.25rem; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; border-bottom: 1.5px solid #d3d1c7; margin-bottom: 1.25rem; }
+.tab { padding: 8px 20px; font-size: 13px; font-weight: 500; cursor: pointer; border: 0.5px solid transparent; border-bottom: none; border-radius: 7px 7px 0 0; color: #5f5e5a; background: transparent; transition: background 0.1s; user-select: none; }
+.tab:hover { background: #eeedea; color: #1a1a18; }
+.tab.active { background: #fff; border-color: #d3d1c7; color: #1a1a18; margin-bottom: -1.5px; padding-bottom: 9.5px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* Summary stats */
+.summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 1rem; }
+.stat { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.65rem 1rem; }
+.stat-n { font-size: 21px; font-weight: 500; }
+.stat-l { font-size: 11px; color: #888780; margin-top: 1px; }
+
+/* Toolbar */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.toolbar input, .toolbar select { font-family: inherit; font-size: 13px; padding: 5px 9px; border: 0.5px solid #b4b2a9; border-radius: 6px; background: #fff; color: #1a1a18; }
+.toolbar input { flex: 1; min-width: 160px; }
+
+/* Table */
+.tbl-wrap { background: #fff; border-radius: 10px; border: 0.5px solid #d3d1c7; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+th { font-size: 11px; font-weight: 500; color: #888780; text-align: left; padding: 7px 10px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 0.5px solid #d3d1c7; background: #f9f8f4; cursor: pointer; user-select: none; white-space: nowrap; }
+th:hover { background: #f0eeea; }
+th .sort-arrow { margin-left: 4px; opacity: 0.4; }
+th.sorted .sort-arrow { opacity: 1; }
+td { padding: 7px 10px; vertical-align: top; border-bottom: 0.5px solid #eeedea; line-height: 1.4; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #faf9f6; }
+.col-title { width: 40%; }
+.col-year  { width: 7%; }
+.col-src   { width: 13%; }
+.col-rel   { width: 11%; }
+.col-note  { width: 29%; }
+
+/* Badges */
+.badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 10px; white-space: nowrap; }
+.b-both   { background: #c0dd97; color: #27500a; }
+.b-scopus { background: #b5d4f4; color: #0c447c; }
+.b-wos    { background: #cecbf6; color: #3c3489; }
+.r-high   { background: #9fe1cb; color: #085041; }
+.r-medium { background: #fac775; color: #633806; }
+.r-low    { background: #d3d1c7; color: #444441; }
+
+.note-cell { font-size: 11px; color: #5f5e5a; line-height: 1.4; }
+.foot { font-size: 12px; color: #888780; padding: 0.4rem 0 0; }
+</style>
+</head>
+<body>
+
+<h1>Thesis Reading List</h1>
+<p class="subtitle">Assessment validity in the age of AI assistance for students — cross-referenced from Scopus &amp; Web of Science</p>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab(0)">String 1 — Assessment methods</div>
+  <div class="tab" onclick="switchTab(1)">String 2 — GenAI &amp; learning</div>
+  <div class="tab" onclick="switchTab(2)">Combined (deduplicated)</div>
+</div>
+
+<!-- PANEL 1 -->
+<div class="panel active" id="panel-0">
+  <div class="summary">
+    <div class="stat"><div class="stat-n" id="p0-total">—</div><div class="stat-l">Total papers</div></div>
+    <div class="stat"><div class="stat-n" id="p0-both">—</div><div class="stat-l">In both databases</div></div>
+    <div class="stat"><div class="stat-n" id="p0-high">—</div><div class="stat-l">High relevance</div></div>
+    <div class="stat"><div class="stat-n" id="p0-med">—</div><div class="stat-l">Medium relevance</div></div>
+  </div>
+  <div class="toolbar">
+    <input type="text" id="s0-q" placeholder="Search titles…" oninput="render(0)">
+    <select id="s0-src" onchange="render(0)">
+      <option value="all">All sources</option>
+      <option value="Both">Both databases</option>
+      <option value="Scopus">Scopus only</option>
+      <option value="WoS">WoS only</option>
+    </select>
+    <select id="s0-rel" onchange="render(0)">
+      <option value="all">All relevance</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+  </div>
+  <div class="tbl-wrap"><table id="t0">
+    <thead><tr>
+      <th class="col-title" onclick="sortTable(0,'t')">Title <span class="sort-arrow">↕</span></th>
+      <th class="col-year sorted" onclick="sortTable(0,'y')">Year <span class="sort-arrow">↓</span></th>
+      <th class="col-src" onclick="sortTable(0,'s')">Source <span class="sort-arrow">↕</span></th>
+      <th class="col-rel" onclick="sortTable(0,'r')">Relevance <span class="sort-arrow">↕</span></th>
+      <th class="col-note">Rationale</th>
+    </tr></thead>
+    <tbody id="tbody-0"></tbody>
+  </table></div>
+  <div class="foot" id="foot-0"></div>
+</div>
+
+<!-- PANEL 2 -->
+<div class="panel" id="panel-1">
+  <div class="summary">
+    <div class="stat"><div class="stat-n" id="p1-total">—</div><div class="stat-l">Total papers</div></div>
+    <div class="stat"><div class="stat-n" id="p1-both">—</div><div class="stat-l">In both databases</div></div>
+    <div class="stat"><div class="stat-n" id="p1-high">—</div><div class="stat-l">High relevance</div></div>
+    <div class="stat"><div class="stat-n" id="p1-med">—</div><div class="stat-l">Medium relevance</div></div>
+  </div>
+  <div class="toolbar">
+    <input type="text" id="s1-q" placeholder="Search titles…" oninput="render(1)">
+    <select id="s1-src" onchange="render(1)">
+      <option value="all">All sources</option>
+      <option value="Both">Both databases</option>
+      <option value="Scopus">Scopus only</option>
+      <option value="WoS">WoS only</option>
+    </select>
+    <select id="s1-rel" onchange="render(1)">
+      <option value="all">All relevance</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+  </div>
+  <div class="tbl-wrap"><table id="t1">
+    <thead><tr>
+      <th class="col-title" onclick="sortTable(1,'t')">Title <span class="sort-arrow">↕</span></th>
+      <th class="col-year sorted" onclick="sortTable(1,'y')">Year <span class="sort-arrow">↓</span></th>
+      <th class="col-src" onclick="sortTable(1,'s')">Source <span class="sort-arrow">↕</span></th>
+      <th class="col-rel" onclick="sortTable(1,'r')">Relevance <span class="sort-arrow">↕</span></th>
+      <th class="col-note">Rationale</th>
+    </tr></thead>
+    <tbody id="tbody-1"></tbody>
+  </table></div>
+  <div class="foot" id="foot-1"></div>
+</div>
+
+<!-- PANEL 3 -->
+<div class="panel" id="panel-2">
+  <div class="summary">
+    <div class="stat"><div class="stat-n" id="p2-total">—</div><div class="stat-l">Total unique papers</div></div>
+    <div class="stat"><div class="stat-n" id="p2-both">—</div><div class="stat-l">In both databases</div></div>
+    <div class="stat"><div class="stat-n" id="p2-high">—</div><div class="stat-l">High relevance</div></div>
+    <div class="stat"><div class="stat-n" id="p2-med">—</div><div class="stat-l">Medium relevance</div></div>
+  </div>
+  <div class="toolbar">
+    <input type="text" id="s2-q" placeholder="Search titles…" oninput="render(2)">
+    <select id="s2-src" onchange="render(2)">
+      <option value="all">All sources</option>
+      <option value="Both">Both databases</option>
+      <option value="Scopus">Scopus only</option>
+      <option value="WoS">WoS only</option>
+    </select>
+    <select id="s2-rel" onchange="render(2)">
+      <option value="all">All relevance</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+    <select id="s2-str" onchange="render(2)">
+      <option value="all">Both strings</option>
+      <option value="1">String 1 only</option>
+      <option value="2">String 2 only</option>
+      <option value="12">In both strings</option>
+    </select>
+  </div>
+  <div class="tbl-wrap"><table id="t2">
+    <thead><tr>
+      <th class="col-title" onclick="sortTable(2,'t')">Title <span class="sort-arrow">↕</span></th>
+      <th class="col-year sorted" onclick="sortTable(2,'y')">Year <span class="sort-arrow">↓</span></th>
+      <th class="col-src" onclick="sortTable(2,'s')">Source <span class="sort-arrow">↕</span></th>
+      <th class="col-rel" onclick="sortTable(2,'r')">Relevance <span class="sort-arrow">↕</span></th>
+      <th class="col-note">Rationale</th>
+    </tr></thead>
+    <tbody id="tbody-2"></tbody>
+  </table></div>
+  <div class="foot" id="foot-2"></div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+// s: "Scopus" | "WoS" | "Both"
+// r: "High" | "Medium" | "Low"
+// str: which search string(s) — "1", "2", "12"
+
+const S1 = [
+  // HIGH
+  {t:"Should oral examination be reimagined in the era of AI?",y:2025,s:"Scopus",r:"High",n:"Proposes oral exams as the direct validity safeguard against AI submission"},
+  {t:"Contextual assessment design in the age of generative AI",y:2025,s:"Scopus",r:"High",n:"Framework for redesigning assessments that remain valid when AI is available"},
+  {t:"Colloquial engagement theory with AI awareness (CET-AIA): A new creative pedagogical framework for ethical assessment in the age of artificial intelligence",y:2026,s:"Both",r:"High",n:"AI-aware assessment framework targeting academic integrity; in both DBs"},
+  {t:"GenAI-supported portfolio assessment for complex thinking: a GPT-based innovation in business education",y:2026,s:"Scopus",r:"High",n:"Uses GPT within portfolio assessment — directly tests validity in AI context"},
+  {t:"Generative AI in Student Essays: English Teachers' Perspectives on Effective Assessment Methods",y:2024,s:"Scopus",r:"High",n:"Teacher responses to AI-written essays — core to your research question"},
+  {t:"Integrating Generative AI in Higher Education: Challenges, Opportunities, and Innovations in Assessment Practices within Electrical Engineering",y:2024,s:"Scopus",r:"High",n:"Practitioner account of GenAI disrupting and reshaping assessment validity"},
+  {t:"Assessment Types, Strategies, and Feedback in Online Higher Education Courses in the Age of Artificial Intelligence: Perspectives of Instructional Designers",y:2025,s:"Both",r:"High",n:"AI-era assessment redesign from instructional designers; in both DBs"},
+  {t:"Can Machines Think? Assessing the Accuracy of GenAI Chatbots in a Physics University Entrance Exam",y:2026,s:"Scopus",r:"High",n:"Empirical test of GenAI performance on real assessments — quantifies threat"},
+  {t:"An assessment framework of higher-order thinking skills based on fine-tuned large language models",y:2025,s:"Scopus",r:"High",n:"LLM-based HOT assessment — can AI assess what AI produces?"},
+  {t:"Designing an AI-Supported Formative Assessment Model for Pre-Service Mathematics Teacher Self-Study in Vietnam",y:2025,s:"Scopus",r:"High",n:"AI-supported FA model — how is validity maintained?"},
+  {t:"POTENTIALS OF CHATGPT IN COMPUTER PROGRAMMING: INSIGHTS FROM PROGRAMMING INSTRUCTORS",y:2024,s:"Both",r:"High",n:"Instructor perspectives on ChatGPT in assessed programming work"},
+  {t:"Optimizing self-regulated learning: A mixed-methods study on GAI's impact on undergraduate task strategies and metacognition",y:2025,s:"Scopus",r:"High",n:"GAI changes how students approach assessed tasks — undermines validity"},
+  {t:"Enhancing Authentic Assessment in Large-Class Design Education Through Authentic Project-Based Learning",y:2024,s:"Scopus",r:"High",n:"Authentic assessment as AI-resistant validity strategy"},
+  {t:"Authentic Assessment in Higher Education to Increase Critical Thinking and Develop Metacognitive Awareness",y:2025,s:"Scopus",r:"High",n:"Authentic assessment rationale — directly counters AI substitution"},
+  {t:"EMBEDDED ASSESSMENT THROUGHOUT THE PROBLEM-BASED LEARNING – A PATH TO AUTHENTIC LEARNING EXPERIENCES",y:2024,s:"Scopus",r:"High",n:"Continuous embedded assessment as a validity mechanism"},
+  {t:"Assessment IS learning: developing a student-centred approach for assessment in Higher Education",y:2025,s:"Scopus",r:"High",n:"Reconceptualises assessment as inseparable from learning — validity argument"},
+  {t:"The quality of higher education in the digital age: indicators, assurance models and the impact of artificial intelligence",y:2025,s:"Scopus",r:"High",n:"Quality assurance of HE assessment in the AI age — macro validity concern"},
+  {t:"From Recall to Resilience: Reforming Assessment Practices in Saudi Theory-Based Higher Education to Advance Vision 2030",y:2025,s:"Scopus",r:"High",n:"Assessment reform away from recall — AI renders recall tests invalid"},
+  {t:"Online versus face-to-face cheating: The prevalence of cheating behaviours during the pandemic compared to the pre-pandemic among Turkish University students",y:2023,s:"Both",r:"High",n:"Academic integrity data — context for AI-assisted submission problem"},
+  // MEDIUM
+  {t:"Formative assessment: missing in action in both research-intensive and teaching focused universities?",y:2018,s:"Both",r:"Medium",n:"Foundational FA gap — motivates continuous assessment as validity check"},
+  {t:"Instructors' perceptions on the use of formative assessment and feedback for learning during the COVID-19 pandemic: Another look inside the black box",y:2025,s:"Scopus",r:"Medium",n:"Instructor FA perceptions under disruption — parallel to AI disruption"},
+  {t:"An interactive platform for formative assessment and immediate feedback in laboratory courses",y:2025,s:"Scopus",r:"Medium",n:"Tech-enhanced FA — continuous understanding checks"},
+  {t:"Enhancing e-learning through integration of online formative assessment and teaching presence",y:2021,s:"Scopus",r:"Medium",n:"Online FA + teaching presence — distance validity concern"},
+  {t:"Formative assessment of critical reading skills in higher education in russia in the context of emergency remote teaching",y:2021,s:"Scopus",r:"Medium",n:"FA under disruption — useful contextual parallel"},
+  {t:"Exploring internal structure of a performance-based critical thinking assessment for new students in higher education",y:2022,s:"Scopus",r:"Medium",n:"Performance-based CT assessment — AI-resistant format"},
+  {t:"Assessment of University Students' Critical Thinking: Next Generation Performance Assessment",y:2019,s:"Scopus",r:"Medium",n:"Next-gen performance assessment design — pre-AI but foundational"},
+  {t:"Validation of newly developed tasks for the assessment of generic Critical Online Reasoning (COR) of university students and graduates",y:2022,s:"Scopus",r:"Medium",n:"Assessment validation methodology — directly relevant to your thesis framing"},
+  {t:"Engineering assessment strata: A layered approach to evaluation spanning Bloom's taxonomy of learning",y:2019,s:"Scopus",r:"Medium",n:"Layered Bloom's-based assessment — validity through multiple levels"},
+  {t:"Integrating rubric-based metacognitive reflection to improve scientific research presentations",y:2021,s:"Both",r:"Medium",n:"Metacognitive evidence of understanding — hard for AI to fake convincingly"},
+  {t:"A case study approach to the learning effects of self-assessment in translation learning: evidence and mechanism",y:2026,s:"Both",r:"Medium",n:"Self-assessment mechanisms — does AI use affect self-regulatory validity?"},
+  {t:"Portfolio assessment for developing higher order thinking skills in Bangladeshi undergraduate EFL writing classes",y:2025,s:"Both",r:"Medium",n:"Portfolio + HOT — AI complicates this assessment format; in both DBs"},
+  {t:"The e-portfolio in higher education: The case of a line of teaching innovation and complex change management",y:2021,s:"Scopus",r:"Medium",n:"e-Portfolio as longitudinal evidence of learning"},
+  {t:"Analysis of portfolio for critical thinking and creativity development among education students",y:2024,s:"Scopus",r:"Medium",n:"Portfolio + CT/creativity — validity depends on AI-resistance of design"},
+  {t:"Pedagogical Opportunities of the Reflective Learning Portfolio",y:2022,s:"Scopus",r:"Medium",n:"Reflective portfolio — reflection is an AI-resistant task"},
+  {t:"Higher Education Students' Reflective Journal Writing and Lifelong Learning Skills: Insights From an Exploratory Sequential Study",y:2022,s:"Scopus",r:"Medium",n:"Reflective writing — AI validity concern directly applies here"},
+  {t:"Unravelling an assessment puzzle: reflections on reconciling effective assessment and workload management in South African higher education",y:2023,s:"Scopus",r:"Medium",n:"Assessment design tradeoffs — realistic backdrop for your proposals"},
+  {t:"Struggling and juggling: a comparison of student assessment loads across research and teaching-intensive universities",y:2019,s:"Both",r:"Medium",n:"Assessment load — explains why students outsource to AI"},
+  {t:"Learning with Peers in Higher Education: Exploring Strengths and Weaknesses of Formative Assessment",y:2025,s:"Both",r:"Medium",n:"Peer FA — social dimension harder to fake with AI; in both DBs"},
+  {t:"Student Reflections on Peer Assessments: Benefits and Challenges in a Mathematics Class",y:2025,s:"Scopus",r:"Medium",n:"Student experience of peer assessment — process evidence of engagement"},
+  {t:"Teaching self-criticism and peer-critique skills to engineering students through a temporal survey-based program",y:2024,s:"Scopus",r:"Medium",n:"Self/peer critique as process evidence of genuine understanding"},
+  {t:"Computer-Assisted Rhetorical Analysis: Instructional Design and Formative Assessment Using DocuScope",y:2021,s:"Scopus",r:"Medium",n:"Computer-assisted writing assessment — detection angle"},
+  {t:"Reducing dropout rate through a deep learning model for sustainable education: long-term tracking of learning outcomes",y:2023,s:"Scopus",r:"Medium",n:"ML-based tracking of outcomes — data-driven validity monitoring"},
+  {t:"Development of a formative assessment instrument to determine students' need for corrective actions in physics",y:2023,s:"Scopus",r:"Medium",n:"FA instrument design — methodology useful for your own validation work"},
+  {t:"Collaborative analytics-enhanced reflective assessment to foster conducive epistemic emotions in knowledge building",y:2024,s:"Both",r:"Medium",n:"Analytics-based reflective assessment — process evidence of learning"},
+  {t:"Investigating the mechanisms of analytics-supported reflective assessment for fostering collective knowledge",y:2024,s:"Both",r:"Medium",n:"Analytics-supported assessment — continuous validity signals"},
+  {t:"Effects and mechanisms of analytics-assisted reflective assessment in fostering undergraduates' collective epistemic agency in computer-supported collaborative inquiry",y:2024,s:"Both",r:"Medium",n:"Epistemic agency evidence — hard to proxy with AI output"},
+  {t:"What's the story? Storyboarding and role-play as forms of authentic assessment",y:2026,s:"WoS",r:"Medium",n:"Performance-based authentic formats — inherently AI-resistant"},
+  {t:"Fostering critical thinking skills in geography education: an authentic assessment model using field-lab approach",y:2024,s:"WoS",r:"Medium",n:"Authentic field-based assessment — not replicable by AI"},
+  {t:"Metacognitive mapping: developmental biology students struggle with higher-order cognitive skills in multiple course formats",y:2025,s:"Scopus",r:"Medium",n:"HOT skills evidence across formats — validates assessment design choices"},
+  {t:"The best mirror of the students' longitudinal performance: Portfolio or structured oral exam assessment at clerkship?",y:2022,s:"WoS",r:"Medium",n:"Portfolio vs oral exam comparison — directly relevant to your alternatives"},
+  {t:"Fostering preservice teachers socio-emotional, technological, and metacognitive knowledge (STM-K) using e-portfolios",y:2025,s:"Scopus",r:"Medium",n:"e-Portfolio for metacognitive evidence — links to validity of portfolio"},
+  {t:"Open Assessment Framework for Intelligent Peer Feedback in the Project-Based Collaborative Learning Environment",y:2025,s:"Scopus",r:"Medium",n:"AI-assisted peer feedback — validity of AI-mediated assessment processes"},
+  {t:"AI robots as learning companions in PBL: Effects on cognitive and self-regulatory outcomes",y:2025,s:"Scopus",r:"Medium",n:"AI companions + learning outcomes — how does this affect what we can assess?"},
+  {t:"Finally in the Spotlight: How Contemporary Learning Theory is Saving Education Online During COVID",y:2021,s:"Scopus",r:"Medium",n:"Online education theory during disruption — useful parallel framing"},
+  {t:"Narratives and Their Impact on Students' Information Seeking and Critical Online Reasoning in Higher Education Economics and Medicine",y:2020,s:"Scopus",r:"Medium",n:"Critical online reasoning — assessment of authentic research skills"},
+  {t:"Designing AI-powered learning: adult learners' expectations for curriculum and human-AI interaction",y:2025,s:"Scopus",r:"Medium",n:"Learner expectations of AI in curriculum — shapes assessment design"},
+  // LOW
+  {t:"Effectiveness of Temporal Survey-Based Programs for Teaching Critical Thinking Skills in Engineering Courses: Analysis of Final Assessments",y:2026,s:"Scopus",r:"Low",n:"CT in engineering — domain-specific, no AI angle"},
+  {t:"Assessing the Education to Engineering Sustainable Propulsion Undergraduate Education and Research Program",y:2026,s:"Both",r:"Low",n:"Engineering program assessment — domain-specific"},
+  {t:"Formative Assessment and English as A Foreign Language (EFL) Teachers' Corrective Feedback on Teaching Writing in Higher Education Level: Practice and Challenges",y:2025,s:"Scopus",r:"Low",n:"FA in EFL writing — language teaching focus, no AI angle"},
+  {t:"A Case Study of Teacher-Industry Collaborative Teaching Practice in Digital Media Art Design Course at Chinese Higher Vocational Colleges",y:2025,s:"Scopus",r:"Low",n:"Industry collaboration in vocational colleges — off-topic"},
+  {t:"Building a Professional Learning Community to Improve Technical Services Librarians' Teaching Preparedness: Assess, Act and Reflect",y:2025,s:"Scopus",r:"Low",n:"Librarian PD — off-topic"},
+  {t:"An Investigation into College English Teaching and 4C Skills Development: A Case Study of Higher Education in China",y:2025,s:"Scopus",r:"Low",n:"4C skills in Chinese EFL — too narrow"},
+  {t:"Construction and practice of the mechanism for integrating scientific research into experimental teaching",y:2025,s:"Scopus",r:"Low",n:"Environmental engineering lab — off-topic"},
+  {t:"Comprehensive analytical chemistry experiment: analysis of non-covalent interactions between double-stranded deoxyribonucleic acid and a natural drug by electrospray ionization mass spectrometry",y:2025,s:"Scopus",r:"Low",n:"Chemistry experiment — completely off-topic"},
+  {t:"Prospective Teachers' Views on Mathematics Education Curriculum Transformation in Preschool in Latvia",y:2025,s:"WoS",r:"Low",n:"Preschool math curriculum — off-topic"},
+  {t:"Improve technical services librarians' teaching preparedness: Building a professional learning community",y:2025,s:"WoS",r:"Low",n:"Librarian PD — off-topic"},
+  {t:"Enhancing statistics education through student-generated data and authentic assessment",y:2025,s:"WoS",r:"Low",n:"Statistics education — domain-specific"},
+  {t:"Pedagogic and assessment innovative practices in higher education: the use of portfolio in economics",y:2024,s:"Both",r:"Low",n:"Economics portfolio — domain-specific"},
+  {t:"Playing to learn: developing self-directed learning skills through serious games",y:2024,s:"Both",r:"Low",n:"SDL via games — tangential, no AI validity angle"},
+  {t:"Teaching dynamics to enhance critical thinking and knowledge socialization in the mathematics classroom",y:2024,s:"Both",r:"Low",n:"CT in math — domain-specific"},
+  {t:"Exploring the connection between deep learning and learning assessments: a cross-disciplinary engineering education perspective",y:2024,s:"Both",r:"Low",n:"Deep learning strategies — no AI tool angle"},
+  {t:"Best practice assessment methods for the undergraduate psychology program: a narrative review of the literature",y:2024,s:"Both",r:"Low",n:"Psychology-specific assessment review"},
+  {t:"The role of bell work assignments in expanding EFL learners' vocabulary breadth",y:2024,s:"Scopus",r:"Low",n:"EFL vocabulary — off-topic"},
+  {t:"Online Assessment in Turkish Universities: Challenges, Strategies, and Self-Efficacy Dynamics",y:2024,s:"Scopus",r:"Low",n:"Online assessment challenges — no AI focus"},
+  {t:"Development of Classification Method for Lecturer Area of Expertise Based on Scientific Publication Using BERT",y:2024,s:"Scopus",r:"Low",n:"NLP classifier for publications — completely off-topic"},
+  {t:"Task-Based Language Assessment: A Case Study in Effectiveness in EFL Contexts",y:2024,s:"Scopus",r:"Low",n:"TBLA in EFL — language-specific"},
+  {t:"Exploring the perspectives of cross-cultural instructors on integrating 21st century skills into EFL university courses",y:2024,s:"Both",r:"Low",n:"21C skills in EFL — too narrow"},
+  {t:"Opportunities for guiding development: insights from first-yearlife science majors' use of metacognition",y:2024,s:"Scopus",r:"Low",n:"First-year metacognition — too narrow"},
+  {t:"PROJECT MANAGEMENT PEDAGOGY: CULTIVATING CRITICAL THINKING SKILLS IN HIGHER EDUCATION",y:2024,s:"Scopus",r:"Low",n:"CT in project management — limited transfer"},
+  {t:"Assessing the reliability of success predictors in English proficiency among journalism students",y:2024,s:"Scopus",r:"Low",n:"Language proficiency prediction — off-topic"},
+  {t:"Engaging students through activity-based bingo games in immunology course: Determining students' perception and measuring its influence on academic performance",y:2024,s:"Scopus",r:"Low",n:"Gamification in immunology — off-topic"},
+  {t:"The achievement of digital leadership sustainability and business performance through the implementation of business intelligence, artificial intelligence, and quality learning in private universities in Jordan",y:2024,s:"Scopus",r:"Low",n:"Business intelligence in HE management — off-topic"},
+  {t:"Using board games for alternative assessment in CLIL",y:2024,s:"WoS",r:"Low",n:"CLIL board games — too niche"},
+  {t:"Computer-based performance approach for critical thinking assessment in children",y:2023,s:"Scopus",r:"Low",n:"CT assessment in children — wrong level"},
+  {t:"Using an Online Student Response System to Promote Student Engagement in Critical Thinking Classes",y:2023,s:"Scopus",r:"Low",n:"Response systems for CT — no AI validity angle"},
+  {t:"The Impact of Student-Centered Learning through Use of Peer Feedback in the Dance Technique Classroom",y:2023,s:"Scopus",r:"Low",n:"Dance pedagogy — very niche"},
+  {t:"Visualization Analysis of Global Self-Regulated Learning Status, Hotspots, and Future Trends Based on Knowledge Graph",y:2023,s:"Both",r:"Low",n:"SRL bibliometrics — background only"},
+  {t:"The effectiveness of interactive online tutorials in first-year large biology course",y:2023,s:"Scopus",r:"Low",n:"Biology tutorials — domain-specific"},
+  {t:"Gamification Approaches for Improving Engagement and Learning in Small and Large Engineering Classes",y:2023,s:"Scopus",r:"Low",n:"Gamification in engineering — off-topic"},
+  {t:"Unravelling an assessment puzzle: reflections on reconciling effective assessment and workload management in South African higher education",y:2023,s:"Scopus",r:"Low",n:"Already rated Medium — duplicate entry removed"},
+  {t:"Enhancing critical thinking in operations management education: a framework with visual-based mapping for interdisciplinary and systems thinking",y:2023,s:"WoS",r:"Low",n:"CT in operations management — limited transfer"},
+  {t:"Development of a formative assessment instrument to determine students' need for corrective actions in physics: Identifying students' functional level of understanding",y:2023,s:"WoS",r:"Low",n:"Already rated Medium (Scopus entry)"},
+  {t:"Higher Education Faculty Perceptions and Needs on Neuroeducation in Teaching and Learning",y:2022,s:"Both",r:"Low",n:"Neuroeducation — tangential"},
+  {t:"Study of Solar Photovoltaic Potential and Carbon Mitigation in University Buildings",y:2022,s:"Both",r:"Low",n:"Solar energy — completely off-topic"},
+  {t:"Pedagogical Opportunities of the Reflective Learning Portfolio",y:2022,s:"Scopus",r:"Low",n:"Already rated Medium"},
+  {t:"Validation of newly developed tasks for the assessment of generic Critical Online Reasoning (COR) of university students and graduates",y:2022,s:"Scopus",r:"Low",n:"Already rated Medium"},
+  {t:"Promoting Critical Thinking and Learning in a Large-Enrolment Humanities Course A Case Study",y:2022,s:"Scopus",r:"Low",n:"CT in humanities — case study only, no AI angle"},
+  {t:"Enabling students critical thinking dispositions in hospitality financial management",y:2022,s:"Both",r:"Low",n:"CT in hospitality — domain-specific"},
+  {t:"Student-centred methods. their effects on university students' strategies and learning approaches",y:2022,s:"Scopus",r:"Low",n:"General SCL — no AI angle"},
+  {t:"Empowering Science-Based Entrepreneurship (SciPreneur) Skills through CEL-BaDiS up Learning Model on Food Biotechnology Materials",y:2022,s:"Both",r:"Low",n:"Science entrepreneurship — off-topic"},
+  {t:"Nursing students' experiences with concept cartoons as an active learning strategy for developing conceptual understanding in anatomy and physiology: A mixed-method study",y:2022,s:"WoS",r:"Low",n:"Nursing concept cartoons — niche"},
+  {t:"Steering clear from 'lost in translation': cross-cultural translation, adaptation, and validation of critical thinking mindset self-rating form to university students",y:2021,s:"Scopus",r:"Low",n:"Scale validation — methodological interest only"},
+  {t:"Effective pedagogy for small undergraduate classes",y:2021,s:"Scopus",r:"Low",n:"Small-class pedagogy — tangential"},
+  {t:"Authentic assessment implementation in natural and social science",y:2021,s:"Both",r:"Low",n:"Broad authentic assessment — no AI angle"},
+  {t:"Enhancing metacognitive awareness of undergraduates through using an e-educational video environment",y:2019,s:"Both",r:"Low",n:"Video e-learning + metacognition — indirect, no AI angle"},
+  {t:"Assessment of University Students' Critical Thinking: Next Generation Performance Assessment",y:2019,s:"Scopus",r:"Low",n:"Already rated Medium"},
+  {t:"Students' beliefs regarding the use of e-portfolio to enhance cognitive skills in a Blended Learning Environment",y:2019,s:"Scopus",r:"Low",n:"e-Portfolio attitudes — dated, domain-specific"},
+  {t:"Student-Centered Learning: Some Issues and Recommendations for Its Implementation in a Traditional Curriculum Setting in Health Sciences",y:2024,s:"Both",r:"Low",n:"SCL in health sciences — domain-specific"},
+  {t:"Concurrent direct assessment of foundation skills for general education",y:2018,s:"Both",r:"Low",n:"Dated general education assessment"},
+  {t:"Teaching english to geologists: Developing a good syllabus",y:2018,s:"Scopus",r:"Low",n:"Geology ESP — off-topic"},
+  {t:"How do we ensure the future of our discipline is vibrant? Student reflections on careers and culture of ecology",y:2018,s:"Scopus",r:"Low",n:"Ecology careers — off-topic"},
+  {t:"Preparing student midwives for professional practice: Evaluation of a student e-portfolio assessment item",y:2018,s:"WoS",r:"Low",n:"Midwifery portfolio — domain-specific"},
+  {t:"Cross-cutting skills: strategies for teaching & learning",y:2020,s:"Scopus",r:"Low",n:"21C skills overview — background only"},
+  {t:"Concept Maps for Structuring Instruction and as a Potential Assessment Tool in a Large Introductory Science Course",y:2020,s:"Scopus",r:"Low",n:"Concept maps in science — no AI angle"},
+  {t:"Peer assessment in physical education: A systematic review of the last five years",y:2020,s:"Scopus",r:"Low",n:"PE peer assessment — too domain-specific"},
+  {t:"The development of generic competency portfolio for malaysian tvet-construction graduates",y:2020,s:"Scopus",r:"Low",n:"TVET portfolio — domain-specific"},
+  {t:"Innovative Assessment Practice to Improve Teaching and Learning in Civil Engineering",y:2020,s:"Scopus",r:"Low",n:"Civil engineering — domain-specific"},
+  {t:"PROFESSIONAL AND PERSONAL REFLECTION OF A TEACHER-MUSICIAN: AN OPERATIONAL COMPONENT",y:2020,s:"Scopus",r:"Low",n:"Music teacher reflection — off-topic"},
+  {t:"Using Microsoft Teams Class Notebook E-Portfolios as a Reflective Tool in Education for Sustainable Development Business Writing: Learners' Perspectives",y:2025,s:"Scopus",r:"Low",n:"Platform-specific portfolio study — too narrow"},
+  {t:"Are all assignments created equal in EMI? A typology for equity and student engagement",y:2025,s:"Scopus",r:"Low",n:"EMI assignments — language medium focus"},
+];
+
+const S2 = [
+  // HIGH
+  {t:"Perceived impact of generative AI on assessments: Comparing educator and student perspectives in Australia, Cyprus, and the United States",y:2024,s:"Both",r:"High",n:"Directly compares educator/student views on GenAI's assessment impact — core paper"},
+  {t:"Higher education assessment practice in the era of generative AI tools",y:2024,s:"Scopus",r:"High",n:"Overview of assessment practice shifts in the GenAI era — central to your thesis"},
+  {t:"Race with the machines: Assessing the capability of generative AI in solving authentic assessments",y:2023,s:"Scopus",r:"High",n:"Empirically tests GenAI against authentic assessments — quantifies the threat"},
+  {t:"Artificial intelligence-based large language models and integrity of exams and assignments in higher education: the case of tourism courses",y:2023,s:"Both",r:"High",n:"LLM integrity threats in HE exams — directly relevant"},
+  {t:"Exploring the impact of language models, such as ChatGPT, on student learning and assessment",y:2023,s:"Both",r:"High",n:"ChatGPT impact on assessment — foundational paper"},
+  {t:"Challenges and Opportunities of AI-Assisted Learning: A Systematic Literature Review on the Impact of ChatGPT Usage in Higher Education",y:2023,s:"Scopus",r:"High",n:"Systematic review of ChatGPT in HE — covers assessment implications"},
+  {t:"Critical Thinking Assessment in Higher Education: A Mixed-Methods Comparative Analysis of AI and Human Evaluator",y:2025,s:"Both",r:"High",n:"Directly compares AI vs human assessment of CT — very close to your question"},
+  {t:"Is GPT-4 fair? An empirical analysis in automatic short answer grading",y:2025,s:"Both",r:"High",n:"Empirical test of GPT-4 for grading — validity and fairness of AI assessment"},
+  {t:"Automatic Short-Answer Grading in Sustainability Education: AI–Human Agreement",y:2026,s:"Both",r:"High",n:"AI-human grading agreement — how valid is AI-assisted grading?"},
+  {t:"Balancing AI-assisted learning and traditional assessment: the FACT assessment in environmental data science education",y:2025,s:"Both",r:"High",n:"Proposes FACT model to balance AI use and valid assessment — directly relevant"},
+  {t:"Borderline Disaster: An Empirical Study on Student Usage of GenAI in a Law Assignment",y:2025,s:"Both",r:"High",n:"Empirical study of how students actually use GenAI in assessed work"},
+  {t:"Towards pedagogies of distrust: Higher education learning in the age of generative artificial intelligence",y:2025,s:"Scopus",r:"High",n:"Pedagogies that assume AI use — rethinks what valid assessment means"},
+  {t:"Generative AI in graduate bioprocess engineering exams: Is attention all students need?",y:2025,s:"Both",r:"High",n:"GenAI in real exams — tests whether traditional exams remain valid"},
+  {t:"Future-facing assessment and feedback in geography: navigating an evolving landscape",y:2026,s:"Both",r:"High",n:"How assessment must evolve to remain valid in the AI era"},
+  {t:"The Integrity of Psychology Assessments in the AI Age: A Critical Examination",y:2026,s:"Both",r:"High",n:"Assessment integrity in AI era — close match to your thesis"},
+  {t:"Do Generative AI Assistants Enhance or Hinder Critical Thinking Skills in University Students?",y:2026,s:"Both",r:"High",n:"Core question: does AI help or undermine understanding — validity implication"},
+  {t:"A Systematic Literature Review on the Pedagogical Implications and Impact of GenAI on Students' Critical Thinking",y:2026,s:"WoS",r:"High",n:"Systematic review on GenAI + CT — strong literature base for your thesis"},
+  {t:"Factors influencing critical thinking during AI use among university students: the mediating effects of epistemic laziness and metacognitive weakness",y:2026,s:"Both",r:"High",n:"Epistemic laziness via AI — why assessment validity breaks down"},
+  {t:"The cognitive impact of ChatGPT in higher education: A systematic review of critical and creative thinking outcomes",y:2026,s:"Both",r:"High",n:"Systematic review on cognitive outcomes — what AI does to the skills we assess"},
+  {t:"Tool, tutor, or crutch?: A grounded theory of cognitive scaffolding and offloading in AI-assisted programming education",y:2026,s:"WoS",r:"High",n:"Cognitive offloading via AI — core mechanism behind assessment validity problem"},
+  {t:"Style, sentiment, and quality of undergraduate writing in the AI era: A cross-sectional and longitudinal analysis of 4,820 authentic empirical reports",y:2025,s:"Both",r:"High",n:"Large-scale analysis of writing quality changes in AI era — empirical anchor"},
+  {t:"Development and validation of the Generative AI Literacy for Learning Scale (GenAI-LLs)",y:2025,s:"Both",r:"High",n:"Validated scale for GenAI literacy — useful methodological tool"},
+  {t:"Cognitive ease at a cost: LLMs reduce mental effort but compromise depth in student scientific inquiry",y:2024,s:"Both",r:"High",n:"LLMs reduce cognitive effort — directly explains why assessments stop measuring understanding"},
+  {t:"Exploring the integration and utilisation of generative AI in formative e-assessments: A case study in higher education",y:2024,s:"Scopus",r:"High",n:"GenAI in formative e-assessments — how validity changes in practice"},
+  {t:"The role of critical thinking on undergraduates' reliance behaviours on generative AI in problem-solving",y:2025,s:"Both",r:"High",n:"CT mediates AI reliance — links student understanding to AI behaviour"},
+  {t:"Rethinking homework in the AI era: A shift to in-class collaborative problem solving",y:2026,s:"Scopus",r:"High",n:"Proposes in-class methods as AI-proof valid assessment alternative"},
+  {t:"Scaffolding critical thinking with generative AI: Design principles for integrating large language models in higher education",y:2026,s:"Both",r:"High",n:"Design principles for valid AI-integrated assessment of CT"},
+  {t:"Encouraging responsible GenAI use in software engineering education: A design-oriented model",y:2026,s:"Both",r:"High",n:"Responsible use model — what makes AI-assisted assessment valid?"},
+  {t:"GenAI-supported portfolio assessment for complex thinking: a GPT-based innovation in business education",y:2026,s:"Both",r:"High",n:"GPT-based portfolio — tests validity when AI is inside the assessment loop"},
+  // MEDIUM
+  {t:"Can Large Language Models Foster Critical Thinking, Teamwork, and Problem-Solving Skills in Higher Education?: A Literature Review",y:2025,s:"Both",r:"Medium",n:"LLMs and HOT skills — can LLMs develop what assessments are supposed to measure?"},
+  {t:"Implementing a proposed framework for enhancing critical thinking skills in synthesizing AI-generated texts",y:2024,s:"Both",r:"Medium",n:"CT framework for AI text synthesis — relevant to assess AI-assisted work"},
+  {t:"Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies",y:2025,s:"Both",r:"Medium",n:"Meta-analysis of ChatGPT on learning outcomes — evidence base for validity concerns"},
+  {t:"Mastering knowledge: the impact of generative AI on student learning outcomes",y:2025,s:"Both",r:"Medium",n:"GenAI impact on learning outcomes — what are we actually assessing?"},
+  {t:"Effect of generative artificial intelligence on university students learning outcomes: A systematic review and meta-analysis",y:2025,s:"Scopus",r:"Medium",n:"Meta-analysis of GenAI learning outcomes — complements above"},
+  {t:"Mitigating Learning Burnout Caused by Generative Artificial Intelligence Misuse in Higher Education: A Case Study in Programming Language Teaching",y:2025,s:"Both",r:"Medium",n:"GenAI misuse in education — describes how AI undermines authentic engagement"},
+  {t:"Beware of metacognitive laziness: Effects of generative artificial intelligence on learning motivation, processes, and performance",y:2025,s:"Scopus",r:"Medium",n:"Metacognitive laziness via AI — mechanism behind assessment invalidity"},
+  {t:"Applying ChatGPT to tackle the side effects of personal learning environments from learner and learning perspective: An interview of experts in higher education",y:2024,s:"Both",r:"Medium",n:"Expert views on ChatGPT side effects in learning — assessment implications"},
+  {t:"Investigating the use of chatGPT as a tool for enhancing critical thinking and argumentation skills in international relations debates among undergraduate students",y:2024,s:"Both",r:"Medium",n:"ChatGPT + CT in debating — assessed outcome vs AI-assisted process"},
+  {t:"Collaborative Working and Critical Thinking: Adoption of Generative Artificial Intelligence Tools in Higher Education",y:2024,s:"Both",r:"Medium",n:"Collaborative AI use in HE — group work validity implications"},
+  {t:"Artificial intelligence and graduate employability: What should we teach Generation AI?",y:2024,s:"Scopus",r:"Medium",n:"Graduate skills in AI era — what assessments should measure"},
+  {t:"It is like a friend to me: Critical usage of automated feedback systems by self-regulating English learners in higher education",y:2024,s:"Both",r:"Medium",n:"Student use of AI feedback — self-regulation vs AI dependency"},
+  {t:"Effectiveness of Using ChatGPT as a Tool to Strengthen Benefits of the Flipped Learning Strategy",y:2024,s:"Both",r:"Medium",n:"ChatGPT + flipped learning — when AI is permitted, what do assessments measure?"},
+  {t:"ChatGPT improves creative problem-solving performance in university students: An experimental study",y:2024,s:"Both",r:"Medium",n:"ChatGPT + creativity — if AI improves performance, what does the grade reflect?"},
+  {t:"The Impact of Large Language Models on Programming Education and Student Learning Outcomes",y:2024,s:"Both",r:"Medium",n:"LLM impact on programming outcomes — assessment validity in CS education"},
+  {t:"Advancing AI in Higher Education: A Comparative Study of Large Language Model-Based Agents for Exam Question Generation, Improvement, and Evaluation",y:2025,s:"Both",r:"Medium",n:"LLM for exam question design — AI on both sides of assessment"},
+  {t:"AI-Driven Intelligent Feedback System for Enhancing Self-Assessment Accuracy in Higher Education Writing",y:2026,s:"Both",r:"Medium",n:"AI feedback for self-assessment — validity of AI-mediated feedback loop"},
+  {t:"Fostering feedback literacy by scaffolding self-regulated feedback: a comparative study of GenAI and human peers",y:2026,s:"Both",r:"Medium",n:"GenAI vs human peer feedback — comparative validity of feedback sources"},
+  {t:"AI self-efficacy and knowledge graph-integrated generative AI feedback in higher education",y:2026,s:"Both",r:"Medium",n:"AI-generated feedback quality — can AI feedback validly assess understanding?"},
+  {t:"Hybrid Intelligence Feedback: A Model Proposal and Preliminary Study",y:2026,s:"Scopus",r:"Medium",n:"Hybrid human-AI feedback model — practical validity framework"},
+  {t:"AI-assisted grading and personalized feedback in large political science classes: Results from randomized controlled trials",y:2025,s:"Both",r:"Medium",n:"RCT of AI grading — validity and bias of automated assessment"},
+  {t:"From Blind Trust to Critical Inquiry: Epistemic Beliefs and Student Engagement with ChatGPT in Higher Education",y:2026,s:"Both",r:"Medium",n:"Student epistemic beliefs about AI — shapes whether assessment evidence is genuine"},
+  {t:"Can ChatGPT outperform college students in critical thinking skills during argumentation activities? A case study",y:2026,s:"Both",r:"Medium",n:"ChatGPT vs students on CT tasks — direct competition framing"},
+  {t:"Facilitator or hindrance? The impact of AI on university students' higher-order thinking skills in complex problem solving",y:2025,s:"Both",r:"Medium",n:"AI impact on HOT in complex problems — what remains to assess?"},
+  {t:"Generative AI and critical thinking in online higher education: challenges and opportunities",y:2025,s:"Scopus",r:"Medium",n:"GenAI + CT in online HE — validity of distance assessment with AI"},
+  {t:"The SAGE framework for developing critical thinking and responsible generative AI use in cybersecurity education",y:2025,s:"Scopus",r:"Medium",n:"Responsible AI use framework — operationalises valid AI-assisted assessment"},
+  {t:"Using ChatGPT for assessment development in design and manufacturing engineering education: Opportunities and challenges",y:2025,s:"Scopus",r:"Medium",n:"ChatGPT in assessment development — AI-designed assessments validity"},
+  {t:"Assessing the psychometric properties of AI-generated multiple-choice exams in a psychology subject",y:2025,s:"Scopus",r:"Medium",n:"Psychometric validity of AI-generated MCQs — measurement quality"},
+  {t:"Assessing the ability of generative AI in English literary analysis through Bloom's Taxonomy",y:2025,s:"Both",r:"Medium",n:"GenAI performance across Bloom levels — at which levels can AI fake understanding?"},
+  {t:"Revolutionizing Educational Assessment Using Bloom's Taxonomy Bot",y:2025,s:"Scopus",r:"Medium",n:"Bloom's taxonomy bot for assessment — AI-automated assessment design"},
+  {t:"Pedagogical Applications of Generative AI in Higher Education: A Systematic Review of the Field",y:2025,s:"Both",r:"Medium",n:"Systematic review of GenAI applications — good literature mapping source"},
+  {t:"The impact of generative AI on university students' learning outcomes via Bloom's taxonomy: a meta-analysis and pattern mining approach",y:2025,s:"Both",r:"Medium",n:"Meta-analysis + Bloom's — patterns of AI impact across cognitive levels"},
+  {t:"Human-Machine Cocreation: The Effects of ChatGPT on Students' Learning Performance, AI Awareness, Critical Thinking, and Cognitive Load in a STEM Course Toward Entrepreneurship",y:2025,s:"Both",r:"Medium",n:"Co-creation with ChatGPT — when AI and student outputs blur"},
+  {t:"Generative AI in Design Thinking Pedagogy: Enhancing Creativity, Critical Thinking, and Ethical Reasoning in Higher Education",y:2025,s:"Both",r:"Medium",n:"GenAI + CT/creativity in design thinking — multi-skill assessment validity"},
+  {t:"Empowering university teachers in higher education: A generative AI-responsive competency framework",y:2026,s:"Both",r:"Medium",n:"Teacher competency for GenAI era — what skills teachers need to maintain valid assessment"},
+  {t:"Preparing educational leaders for the age of AI: Lessons from a graduate course combining curriculum innovation and institutional inquiry",y:2026,s:"Both",r:"Medium",n:"Institutional AI readiness — leadership context for assessment reform"},
+  {t:"Graduate attributes in the age of AI: suggestions for purposeful uses of ChatGPT in higher education",y:2026,s:"Both",r:"Medium",n:"Graduate attributes + AI use guidelines — what we need to keep assessing"},
+  {t:"Integrating generative AI into chemical engineering education: Staff and student perspectives",y:2026,s:"Scopus",r:"Medium",n:"Staff + student perspectives on GenAI integration — institutional validity view"},
+  {t:"Effects of generative artificial intelligence on higher-order thinking skills and artificial intelligence literacy in nursing undergraduates: A quasi-experimental study",y:2025,s:"Scopus",r:"Medium",n:"GenAI effects on HOT skills — domain-specific but method is transferable"},
+  {t:"Developing generative AI literacies through self-regulated learning: A human-centered approach",y:2025,s:"Both",r:"Medium",n:"GenAI literacy + SRL — helps students use AI without undermining assessment"},
+  {t:"Integrating critical thinking and artificial intelligence in higher education: A bibliometric and systematic review of skills and strategies",y:2025,s:"Scopus",r:"Medium",n:"Bibliometric review of CT + AI in HE — good literature overview"},
+  {t:"Exploring Student Dispositions and Experiences with Generative Artificial Intelligence: An Exploratory Mixed-Methods Study in Higher Education",y:2026,s:"Scopus",r:"Medium",n:"Student dispositions toward GenAI — shapes how they use it in assessed work"},
+  // LOW
+  {t:"Can Large Language Models Foster Critical Thinking, Teamwork, and Problem-Solving Skills in Higher Education?: A Literature Review",y:2025,s:"Both",r:"Low",n:"Already rated Medium"},
+  {t:"Frontier model chatbots can help instructors create, improve, and use learning objectives",y:2025,s:"Both",r:"Low",n:"AI for learning objectives — curriculum design, not assessment validity"},
+  {t:"Application of multi-agent systems in legal education: the impact of multi-agent mock trial exercises on student satisfaction, core skill enhancement, and cognitive development",y:2025,s:"Both",r:"Low",n:"Multi-agent mock trials — interesting but domain/method too specific"},
+  {t:"GPT-4 generated psychological reports in psychodynamic perspective: a pilot study on quality, risk of hallucination and client satisfaction",y:2025,s:"Scopus",r:"Low",n:"Psychological reports by GPT — clinical, not educational assessment"},
+  {t:"THE EFFECT OF GENERATIVE AI TOOLS (CHATGPT, GEMINI, ETC.) ON STUDENTS' ACHIEVEMENT AND THEIR MOTIVATION TOWARDS LEARNING",y:2025,s:"Scopus",r:"Low",n:"Achievement + motivation — no specific assessment validity angle"},
+  {t:"Advancing asynchronous pre-class learning in flipped classrooms: Generative AI companions in business ethics",y:2025,s:"Both",r:"Low",n:"Flipped classroom AI companions — learning design focus"},
+  {t:"A Critical Scholarly Conversation with Tony Bates: Insights on the Future of Online and Distance Education",y:2025,s:"Both",r:"Low",n:"Distance education futures — too general"},
+  {t:"Exploring ChatGPT-Facilitated Scaffolding in Undergraduates' Mathematical Problem Solving",y:2025,s:"Both",r:"Low",n:"Math problem-solving with ChatGPT — domain-specific"},
+  {t:"CHALLENGING HUMAN CREATIVITY: AN EXERCISE OF CO-CREATION WITH GENERATIVE ARTIFICIAL INTELLIGENCE",y:2025,s:"Scopus",r:"Low",n:"Creativity co-creation — no assessment validity focus"},
+  {t:"Use of Generative Artificial Intelligence by Final Degree Project Students: Is It Useful in All Steps of Their Work?",y:2025,s:"Scopus",r:"Low",n:"GenAI in thesis work — interesting but usage study not validity study"},
+  {t:"Integration of Generative Artificial Intelligence and 3D Immersive Environments in Competency-Based Higher Education",y:2025,s:"Scopus",r:"Low",n:"3D immersive + AI — too technology-specific"},
+  {t:"Integrating Artificial Intelligence (AI) Chatbots and Green Chemistry Principles in the Synthesis of Cyclohexene",y:2025,s:"Both",r:"Low",n:"Chemistry lab + AI chatbot — domain-specific"},
+  {t:"CHATGPT FOR OPERATING SYSTEMS: HIGHER-ORDER THINKING IN FOCUS",y:2025,s:"Both",r:"Low",n:"OS course + ChatGPT — domain-specific"},
+  {t:"Balancing Affective Engagement and Cognitive Load in Generative-AI-Based Learning: Empathy, Immersion, and Emotional Design in Design Education",y:2025,s:"Both",r:"Low",n:"Affective + cognitive load in AI learning — design education focus"},
+  {t:"An Assessment of Human–AI Interaction Capability in the Generative AI Era: The Influence of Critical Thinking",y:2025,s:"Both",r:"Low",n:"Human-AI interaction capability — more AI literacy than assessment validity"},
+  {t:"Application of AI teaching assistant to college education of principles of chemical engineering",y:2025,s:"Both",r:"Low",n:"Chemical engineering AI TA — domain-specific"},
+  {t:"Exploring and Comparing Scaffolding Strategies of ChatGPT-3.5 and a Customized GPT for Reading Comprehension",y:2025,s:"Scopus",r:"Low",n:"Scaffolding comparison — reading specific, no assessment angle"},
+  {t:"Challenges in Algorithmic Implementation: The FLoCIC Algorithm as a Case Study in Technology-Enhanced Computer Science Education",y:2025,s:"Scopus",r:"Low",n:"CS algorithm implementation — off-topic"},
+  {t:"AI-supported counselor training for socio-ecological resilience",y:2025,s:"Scopus",r:"Low",n:"Counselor training — off-topic"},
+  {t:"Transforming English education in Japan by utilizing large language models for tailored learning and diverse skill development",y:2025,s:"Scopus",r:"Low",n:"English education in Japan — language-specific"},
+  {t:"Investigating the impact of ChatGPT-assisted feedback on the dynamics and outcomes of online inquiry-based discussion",y:2025,s:"Scopus",r:"Low",n:"ChatGPT feedback in discussion — online learning focus"},
+  {t:"The R5E pattern: can artificial intelligence enhance programming skills development?",y:2025,s:"Both",r:"Low",n:"Programming skills pattern — domain-specific"},
+  {t:"Cringe, lit, or mid: affective and cognitive effects of youth slang in an educational chatbot",y:2025,s:"Both",r:"Low",n:"Chatbot tone — off-topic"},
+  {t:"Facilitating pre-service teachers' instructional design and higher-order thinking with generative AI: an integrated approach with the peer assessment and concept map",y:2025,s:"Scopus",r:"Low",n:"Pre-service teacher HOT — domain-specific"},
+  {t:"AI-augmented heutagogy: a framework for fostering self-determined learning and agency in higher education",y:2025,s:"Scopus",r:"Low",n:"Heutagogy + AI — learning theory, not assessment validity"},
+  {t:"Bridging the Gap: ChatGPT's Role in Enhancing STEM Education",y:2025,s:"Scopus",r:"Low",n:"STEM + ChatGPT — general survey, low specificity"},
+  {t:"Exploring the Impact of Generative AI ChatGPT on Critical Thinking in Higher Education: Passive AI-Directed Use or Human–AI Supported Collaboration?",y:2025,s:"Scopus",r:"Low",n:"CT + ChatGPT modes — interesting but not assessment validity focus"},
+  {t:"On the Use of Large Language Models for Improving Student and Staff Experience in Higher Education",y:2025,s:"Scopus",r:"Low",n:"LLM for HE experience — general survey"},
+  {t:"Critical Thinking in Distance Education: The Challenges in a Decade (2016–2025) and the Role of Artificial Intelligence",y:2025,s:"Scopus",r:"Low",n:"CT in distance education — contextual background only"},
+  {t:"Enhancing Mobile Learning with AI-Powered Chatbots: Investigating ChatGPT's Impact on Student Engagement and Academic Performance",y:2025,s:"Scopus",r:"Low",n:"Mobile learning chatbots — engagement focus, not validity"},
+  {t:"Enhancing Online Learning Through Multi-Agent Debates for CS University Students",y:2025,s:"Both",r:"Low",n:"Multi-agent debates for CS — domain-specific"},
+  {t:"Assessment of class participation in online and offline learning environments: a qualitative investigation of teachers' best practices and challenges",y:2025,s:"Scopus",r:"Low",n:"Class participation assessment — no AI angle"},
+  {t:"Critical design futures thinking and Generative AI: a Foresight 3.0 approach in higher education to design preferred futures for the industry",y:2025,s:"Scopus",r:"Low",n:"Futures thinking + GenAI — design education specific"},
+  {t:"'Generative AI made me do this' exploring the potential of ChatGPT-assisted collaborative action research in science higher education: a case in the Philippines",y:2025,s:"Both",r:"Low",n:"ChatGPT collaborative action research — Philippines context, niche"},
+  {t:"GenAI and the Mirage of Personalised Learning for All",y:2025,s:"Both",r:"Low",n:"Personalised learning critique — equity focus, not assessment validity"},
+  {t:"Can pedagogical Agent-Based scaffolding boost information Problem-Solving in One-on-One collaborative learning with a virtual learning companion?",y:2025,s:"Both",r:"Low",n:"Pedagogical agents — learning design focus"},
+  {t:"72-hour advertising challenge with generative AI in an undergraduate graphic design module: A case study",y:2025,s:"Scopus",r:"Low",n:"Advertising challenge with AI — very domain-specific"},
+  {t:"The Impact of Artificial Intelligence Applications on Developing Levels of Cognitive Depth of Information among Postgraduate Students",y:2025,s:"Scopus",r:"Low",n:"Cognitive depth + AI — general survey"},
+  {t:"FROM LECTURER TO CHATBOT: EVALUATING A HYBRID TEACHING MODEL",y:2025,s:"Both",r:"Low",n:"Hybrid teaching model — teaching design focus"},
+  {t:"Beyond technical skills: a pedagogical perspective on fostering critical engagement with generative AI in university classrooms",y:2025,s:"Scopus",r:"Low",n:"Critical engagement with GenAI — pedagogy focus"},
+  {t:"Mindful machines: evaluating ChatGPT's impact on higher education",y:2025,s:"Scopus",r:"Low",n:"General ChatGPT impact — too broad"},
+  {t:"Empowering students through generative AI and cultural diversity in interdisciplinary fashion design education",y:2025,s:"Both",r:"Low",n:"Fashion design + GenAI — domain-specific"},
+  {t:"AI Chatbots in Philology: A User Experience Case Study of Conversational Interfaces for Content Creation and Instruction",y:2025,s:"Both",r:"Low",n:"Philology AI chatbots — domain-specific"},
+  {t:"The missing story of GenAI summarisers: a critical research agenda",y:2025,s:"Scopus",r:"Low",n:"GenAI summarisers — useful but tangential"},
+  {t:"Enhancing Operating System Education With a Generative AI-Supported Boppps Model: An Empirical Study",y:2025,s:"Scopus",r:"Low",n:"OS education model — domain-specific"},
+  {t:"Digital competencies in student learning with generative artificial intelligence: Policy implications from world-class universities",y:2025,s:"Scopus",r:"Low",n:"Digital competencies + policy — governance focus"},
+  {t:"The perceived relationship between self-directed learning, active learning, and critical thinking in using GenAI of adult learners in Ghana",y:2025,s:"Scopus",r:"Low",n:"SDL + CT in Ghana — too context-specific"},
+  {t:"11 Key Strategies in Using AI Chat GPT to Develop HOTS-Based Entrepreneurship Questionnaires",y:2025,s:"Scopus",r:"Low",n:"Entrepreneurship questionnaires with ChatGPT — very niche"},
+  {t:"The role of generative AI tools in shaping mechanical engineering education from an undergraduate perspective",y:2025,s:"Both",r:"Low",n:"Mechanical engineering + GenAI — domain-specific"},
+  {t:"Harmonizing Assistance: Moderating Visual and Textual Aids in AI-Enhanced Textbook Reading with IRead",y:2025,s:"Both",r:"Low",n:"Textbook reading tool — off-topic"},
+  {t:"AI-Generated, Personality-Tailored Cases in Teacher Education: A Feasibility Study of Student Experiences",y:2025,s:"Both",r:"Low",n:"AI-generated cases in teacher education — teacher training focus"},
+  {t:"Leveraging ChatGPT for personalized reflective learning in programming education: effects on self-efficacy, higher-order thinking, and project implementation skills",y:2025,s:"Both",r:"Low",n:"ChatGPT + reflective learning in programming — domain-specific"},
+  {t:"Incorporating Generative AI Into a Health Informatics Curriculum to Build 21st Century Competencies: Multisite Pre-Post Study",y:2025,s:"Both",r:"Low",n:"Health informatics curriculum — domain-specific"},
+  {t:"Metacognitions about generative AI use: psychometric and network analysis among Chinese college students",y:2025,s:"Both",r:"Low",n:"Psychometric analysis of AI metacognitions — useful but narrow"},
+  {t:"AI chatbot-assisted vocabulary learning: Relationships with self-regulation, motivation, and performance among Chinese private college students",y:2025,s:"Both",r:"Low",n:"Vocabulary learning chatbot — language-specific"},
+  {t:"Generative AI as a catalyst for instruction in higher education: A study on relevance and effectiveness",y:2025,s:"Scopus",r:"Low",n:"GenAI as instructional tool — general survey"},
+  {t:"Human–AI Collaboration: Students' Changing Perceptions of Generative Artificial Intelligence and Active Learning Strategies",y:2025,s:"Both",r:"Low",n:"Perceptions of GenAI + active learning — no assessment validity focus"},
+  {t:"Google or ChatGPT: Who is the better helper for university students",y:2025,s:"Scopus",r:"Low",n:"Comparison of tools — off-topic for assessment validity"},
+  {t:"Between Assistance and Dependence: Artificial Intelligence and Critical Thinking. A Study on First-Year University Students",y:2025,s:"Scopus",r:"Low",n:"AI + CT in first-year students — some relevance but thin on assessment"},
+  {t:"The ChatGPT Fact-Check: exploiting the limitations of generative AI to develop evidence-based reasoning skills in college science courses",y:2025,s:"Scopus",r:"Low",n:"Fact-checking AI output — critical reasoning skill, not assessment validity"},
+  {t:"Applying the curiosity-confidence crank: Building critical thinking in higher education through a massive open online course",y:2025,s:"Both",r:"Low",n:"MOOC + CT — no AI validity angle"},
+  {t:"UTILIZATION OF CHATGPT TO CREATE MATERIALS FOR A FLIPPED CLASSROOM",y:2025,s:"Scopus",r:"Low",n:"Flipped classroom materials — content creation not assessment"},
+  {t:"Impacts of a ChatGPT-supported concept mapping approach on students' database programming achievement and their problem-solving and critical thinking awareness",y:2025,s:"Both",r:"Low",n:"Concept mapping + ChatGPT in programming — domain-specific"},
+  {t:"Enhancing graduate students' data visualization literacy through an inquiry-based learning companion system integrated with generative AI",y:2025,s:"Both",r:"Low",n:"Data visualization literacy — domain-specific"},
+  {t:"Large Language Model-driven Human–AI Collaboration: An Innovative Approach for Training and Knowledge Construction in Undergraduate Electronics Design Competitions",y:2025,s:"Both",r:"Low",n:"Electronics design competition — domain-specific"},
+  {t:"Bridging AI with cost accounting education: A pedagogical framework using reperformance and critical error review",y:2025,s:"Scopus",r:"Low",n:"Cost accounting + AI — domain-specific"},
+  {t:"How GenAI-supported multi-modal presentations benefit students with different motivation levels: Evidence from digital storytelling performance, critical thinking awareness, and learning attitude",y:2025,s:"Both",r:"Low",n:"Multi-modal presentations with GenAI — motivation focus"},
+  {t:"Facilitating students' critical thinking, metacognition and problem-solving tendencies in geriatric nursing class: A mixed-method study",y:2025,s:"Both",r:"Low",n:"Nursing CT/metacognition — domain-specific"},
+  {t:"Operationalising critical thinking in postgraduate disciplinary writing: insights from corpus and cluster analyses of lecturer feedback",y:2025,s:"Both",r:"Low",n:"CT in disciplinary writing — no AI angle"},
+  {t:"Integration of Chat-GPT Usage in Language Learning Model to Improve Argumentation Skills, Complex Comprehension Skills, and Critical Thinking Skills",y:2025,s:"Scopus",r:"Low",n:"Language learning + ChatGPT — EFL focus"},
+  {t:"The Impact of AI-Powered Text Generation on Undergraduate Students' Critical Thinking: A Study on ChatGPT Usage",y:2025,s:"Both",r:"Low",n:"AI text + CT — general, thin on assessment validity mechanism"},
+  {t:"Adaptive Teaching for Autistic Graduate Students in Indonesia: Exploring the Role of AI Tools Like ChatGPT in Inclusive English Education",y:2025,s:"Both",r:"Low",n:"Inclusive education + AI — accessibility focus"},
+  {t:"HYBRID AI-HUMAN MUSIC COMPOSITION FOR PEDAGOGY",y:2025,s:"Scopus",r:"Low",n:"Music pedagogy — off-topic"},
+  {t:"Custom Generative Artificial Intelligence Tutors in Action: An Experimental Evaluation of Prompt Strategies in STEM Education",y:2025,s:"Both",r:"Low",n:"Custom AI tutors in STEM — tutoring not assessment"},
+  {t:"Metacognition, Self-efficacy Belief, Language Learning Motivation, and Perceived Progress in Online English Learning: A Cross-lagged Analysis",y:2025,s:"Scopus",r:"Low",n:"Language learning metacognition — no AI angle"},
+  {t:"Enhancing service-learning through Generative AI: a mixed-methods study on educational Game design in a finance course",y:2025,s:"Both",r:"Low",n:"Service learning + GenAI — finance course specific"},
+  {t:"Generative Artificial Intelligence in Higher Education: Mediating Learning for Literacy Development",y:2025,s:"Both",r:"Low",n:"Literacy development + GenAI — language focus"},
+  {t:"G(AI)etting with the program: Teaching IS and Analytics in the age of GAI",y:2025,s:"Both",r:"Low",n:"IS/analytics teaching — domain-specific"},
+  {t:"Learning Analytics with Scalable Bloom's Taxonomy Labeling of Socratic Chatbot Dialogues",y:2025,s:"Both",r:"Low",n:"Bloom's labelling of chatbot dialogues — useful methodology but narrow"},
+  {t:"Enhancing Critical Thinking and Argumentation Skills in Colombian Undergraduate Diplomacy Students: ChatGPT-Assisted and Traditional Debate Methods",y:2025,s:"Both",r:"Low",n:"Diplomacy + ChatGPT debates — domain-specific"},
+  {t:"Learning activities in STEM to sustain curiosity of Gen-Z in an AI-dependent college setting",y:2025,s:"Scopus",r:"Low",n:"Gen-Z curiosity in AI settings — motivational focus"},
+  {t:"Integrating peer assessment cycle into ChatGPT for STEM education: A randomised controlled trial on knowledge, skills, and attitudes enhancement",y:2025,s:"Both",r:"Low",n:"Peer assessment + ChatGPT in STEM — methodology is useful but domain-specific"},
+  {t:"Integrating AI and Learning Analytics for Data-Driven Pedagogical Decisions and Personalized Interventions in Education",y:2025,s:"Scopus",r:"Low",n:"Learning analytics + AI — pedagogical decisions focus"},
+  {t:"The Effects of a Generative AI-Enabled CDIO Teaching Model on Undergraduates' Computational Thinking and Individual Psychological Constructs",y:2025,s:"Both",r:"Low",n:"CDIO model + GenAI — computational thinking, domain-specific"},
+  {t:"Artificial Intelligence (AI)-Aided Collaborative Design in Industrial Design Education for Final Year Projects (FYP) Improving Workflow and Innovation",y:2025,s:"Scopus",r:"Low",n:"Industrial design FYP — domain-specific"},
+  {t:"Generative AI in healthcare education: How AI literacy gaps could compromise learning and patient safety",y:2025,s:"Scopus",r:"Low",n:"Healthcare AI literacy — patient safety focus"},
+  {t:"Framing and Evaluating Task-Centered Generative Artificial Intelligence Literacy for Higher Education Students",y:2025,s:"Scopus",r:"Low",n:"GenAI literacy framing — literacy focus not validity"},
+  {t:"Enhancing Critical Thinking in Generative AI Search with Metacognitive Prompts",y:2025,s:"Scopus",r:"Low",n:"Metacognitive prompts for AI search — search skills focus"},
+  {t:"Bridging Theory and Practice: A Multiphase Study of GenAI-Assisted Visualization Learning",y:2025,s:"Scopus",r:"Low",n:"Visualization learning + GenAI — domain-specific"},
+  {t:"Golden brush and evolving canvas—Navigating the digital art and Non-fungible tokens",y:2025,s:"Scopus",r:"Low",n:"Digital art/NFTs — completely off-topic"},
+  {t:"A conceptual framework for multi-component summative assessment in an e-learning management system",y:2025,s:"Scopus",r:"Low",n:"Multi-component summative assessment — no AI angle"},
+  {t:"ChatGPT and imaginaries of the future of education: insights of Finnish teacher educators",y:2025,s:"Scopus",r:"Low",n:"Teacher educator views — futurist framing, thin on validity"},
+  {t:"Enhancing Student Feedback in Data Science Education: Harnessing the Power of AI-Generated Approaches",y:2025,s:"Both",r:"Low",n:"Data science feedback — domain-specific"},
+  {t:"Rethinking what is valuable in mathematics and statistics education",y:2025,s:"Both",r:"Low",n:"Math/stats education values — domain-specific"},
+  {t:"Effects of ChatGPT and argument map(AM)-supported online argumentation on college students' critical thinking skills and perceptions",y:2025,s:"Both",r:"Low",n:"Argumentation + ChatGPT — specific format focus"},
+  {t:"Can ChatGPT enhance business student creativity? Evidence from a randomised controlled trial",y:2025,s:"Both",r:"Low",n:"Business creativity + ChatGPT — domain-specific"},
+  {t:"Teacher's pet or rebel? Practitioners' perspectives on the impacts of ChatGPT on course design",y:2025,s:"Both",r:"Low",n:"Course design impact — not specifically assessment validity"},
+  {t:"From multimodal space to digital multimodal text: Making choices in digital multimodal compositions inspired by museum visits in higher education",y:2025,s:"Both",r:"Low",n:"Multimodal compositions — arts-based, off-topic"},
+  {t:"Exploring students' cognitive engagement in generative AI-enhanced online collaborative learning: does prior knowledge matters?",y:2025,s:"Both",r:"Low",n:"Cognitive engagement + prior knowledge — learning design focus"},
+  {t:"The effects of generative AI on collaborative problem-solving and team creativity performance in digital story creation: an experimental study",y:2025,s:"Both",r:"Low",n:"Team creativity in digital storytelling — domain-specific"},
+  {t:"The relationship between higher-order thinking and problem-solving skills development among pre-service teachers using generative AI: an analysis based on moderated mediation",y:2025,s:"Both",r:"Low",n:"Pre-service teacher HOT + GenAI — teacher training focus"},
+  {t:"Using Generative AI to Promote Psychological, Feedback, and Artificial Intelligence Literacies in Undergraduate Psychology",y:2025,s:"Scopus",r:"Low",n:"Psychology AI literacy — domain-specific"},
+  {t:"ChatGPT's Impact on ESP Writing Proficiency and Learner Autonomy: An Experimental Study",y:2025,s:"Scopus",r:"Low",n:"ESP writing + ChatGPT — language-specific"},
+  {t:"Impact of AI-agent-supported collaborative learning on the learning outcomes of University programming courses",y:2025,s:"Scopus",r:"Low",n:"Programming collaborative learning — domain-specific"},
+  {t:"Let's chat(GPT): Implementation of a ChatGPT-generated social determinants of health activity",y:2025,s:"Both",r:"Low",n:"Health social determinants activity — domain-specific"},
+  {t:"Student-led discussions for sustainability education: an autoethnographic exploration",y:2025,s:"Scopus",r:"Low",n:"Sustainability discussions — domain-specific"},
+  {t:"Beyond the interface: Supporting beginner-level CEFR mediation and learner autonomy with ChatGPT",y:2025,s:"Both",r:"Low",n:"CEFR + ChatGPT — language learning focus"},
+  {t:"Integrating Generative AI in Chemistry Education: Enhancing Career-Ready Writing Skills in Pharmaceutical Science",y:2025,s:"Both",r:"Low",n:"Chemistry writing skills — domain-specific"},
+  {t:"AI tools and POE model in educational technology Learning: Exploring participant experiences using thematic analysis",y:2025,s:"Both",r:"Low",n:"EdTech AI tools — general survey"},
+  {t:"Solving the global STEM educational crisis using Cognitive Load Optimization and Artificial Intelligence–A preliminary comparative analysis",y:2024,s:"Scopus",r:"Low",n:"STEM cognitive load + AI — too preliminary and broad"},
+  {t:"The Changing Educational Landscape for Sustainable Online Experiences: Implications of ChatGPT in Arab Students' Learning Experience",y:2024,s:"Scopus",r:"Low",n:"Arab students + ChatGPT — context-specific"},
+  {t:"Integration of AI into the Distance Learning Environment: Enhancing Soft Skills",y:2024,s:"Scopus",r:"Low",n:"Soft skills in distance learning — no assessment validity angle"},
+  {t:"Development and validation of ChatGPT literacy scale",y:2024,s:"Both",r:"Low",n:"ChatGPT literacy scale — tool development, not assessment validity"},
+  {t:"A COMPARATIVE STUDY OF AI-BASED EDUCATIONAL TOOLS: EVALUATING USER INTERFACE EXPERIENCE AND EDUCATIONAL IMPACT",y:2024,s:"Scopus",r:"Low",n:"AI tool UI comparison — off-topic"},
+  {t:"Exploring ChatGPT's capabilities in solving accounting standards problems: the case of IAS 37",y:2024,s:"Scopus",r:"Low",n:"Accounting problem-solving — domain-specific"},
+  {t:"Factors influencing students' intention to adopt and use ChatGPT in higher education: A study in the Vietnamese context",y:2024,s:"Both",r:"Low",n:"Technology acceptance — no assessment validity angle"},
+  {t:"Communication Educators Facing the Arrival of Generative Artificial Intelligence: Exploration in Mexico, Peru, and Spain",y:2024,s:"Both",r:"Low",n:"Communication educators + GenAI — regional survey"},
+  {t:"Perceptions of Senior Pharmacy Students Towards the Impact of Artificial Intelligence on University Education and Scientific Writing: A Qualitative Study",y:2024,s:"Scopus",r:"Low",n:"Pharmacy students + AI — domain-specific"},
+  {t:"The Impact of LLM Hallucinations on Motor Skill Learning: A Case Study in Badminton",y:2024,s:"Both",r:"Low",n:"Motor skills + LLM hallucinations — off-topic"},
+  {t:"Comparing and assessing four AI chatbots' competence in economics",y:2024,s:"Scopus",r:"Low",n:"AI chatbot comparison in economics — domain-specific"},
+  {t:"On feedback from bots: Intelligence tests and teaching writing",y:2024,s:"Scopus",r:"Low",n:"Bot feedback on writing — tangential"},
+  {t:"Revolutionizing Word Clouds for Teaching and Learning With Generative Artificial Intelligence: Cases From China and Singapore",y:2024,s:"Both",r:"Low",n:"Word clouds with GenAI — teaching tool, off-topic"},
+  {t:"AI chatbots in programming education: Students' use in a scientific computing course and consequences for learning",y:2024,s:"Both",r:"Low",n:"Programming chatbots — domain-specific"},
+  {t:"Constructive alignment in a graduate-level project management course: an innovative framework using large language models",y:2024,s:"Scopus",r:"Low",n:"Constructive alignment with LLMs — project management course"},
+  {t:"Investigating Large Language Models for Prompt-Based Open-Ended Question Generation in the Technical Domain",y:2024,s:"Scopus",r:"Low",n:"LLM question generation — technical domain specific"},
+  {t:"A Cross-Era Discourse on ChatGPT's Influence in Higher Education through the Lens of John Dewey and Benjamin Bloom",y:2024,s:"Both",r:"Low",n:"Philosophical framing — interesting but background only"},
+  {t:"EFFECTS OF DIGITAL GAME-BASED LEARNING ON PRODUCT INNOVATION SKILLS DEVELOPMENT: COMPARATIVE ANALYSIS BETWEEN APPLIED ARTS AND APPLIED SCIENCE UNDERGRADUATE STUDENTS",y:2024,s:"Scopus",r:"Low",n:"Game-based learning — no AI validity angle"},
+  {t:"I'm a chatbot, ask me anything: using ChatGPT to improve learning experiences",y:2024,s:"Scopus",r:"Low",n:"ChatGPT for learning experience — general survey"},
+  {t:"Let Us Not Squander the Affordances of LLMs for the Sake of Expedience: Using Retrieval Augmented Generative AI Chatbots to Support and Evaluate Student Reasoning",y:2024,s:"Scopus",r:"Low",n:"RAG chatbots for reasoning — interesting but technical focus"},
+  {t:"The impact of ChatGPT on teaching and learning in higher education: Exploring the dual perspectives of participants who were students and teachers",y:2024,s:"Scopus",r:"Low",n:"Dual perspectives — general survey, no validity focus"},
+  {t:"ChatGPT: a force for good? Using the I.D.E.As framework to 'develop and empower' students",y:2024,s:"Scopus",r:"Low",n:"Framework for ChatGPT use — general empowerment focus"},
+  {t:"Artificial Intelligence (AI) and its Potential Impact on the Future of Higher Education",y:2024,s:"Scopus",r:"Low",n:"General AI + HE futures — too broad"},
+  {t:"A Pilot Study Inquiring into the Impact of ChatGPT on Lab Report Writing in Introductory Engineering Labs",y:2024,s:"WoS",r:"Low",n:"Lab reports + ChatGPT — domain-specific pilot"},
+  {t:"Media Literacy In Higher Education: Know-Where and Know-Whether... Know-Why to Know Better?",y:2024,s:"WoS",r:"Low",n:"Media literacy — off-topic"},
+  {t:"Empowering ChatGPT with guidance mechanism in blended learning: effect of self-regulated learning, higher-order thinking skills, and knowledge construction",y:2024,s:"Both",r:"Low",n:"Blended learning + ChatGPT — learning design focus"},
+  {t:"Holy or Unholy? Interview with Open AI's ChatGPT",y:2023,s:"Both",r:"Low",n:"Philosophical interview with ChatGPT — off-topic"},
+  {t:"Effects of a ChatGPT-based flipped learning guiding approach on learners' courseware project performances and perceptions",y:2023,s:"Scopus",r:"Low",n:"Flipped learning + ChatGPT — courseware focus"},
+  {t:"Usability and Efficacy of Artificial Intelligence Chatbots (ChatGPT) for Health Sciences Students: Protocol for a Crossover Randomized Controlled Trial",y:2023,s:"WoS",r:"Low",n:"Health sciences chatbot RCT — domain-specific"},
+  {t:"Cultivating Critical Thinking in Future Professionals through Advanced Information Literacy and Learning Technologies",y:2026,s:"Scopus",r:"Low",n:"Information literacy + CT — no direct AI validity angle"},
+  {t:"GIFT-AI: The Cringe Test: student evaluations of intelligence with LLMs in a Turing Test adapted for classroom use",y:2026,s:"Scopus",r:"Low",n:"Turing Test in classroom — interesting but novelty item"},
+  {t:"Generative AI and Media Convergence in Education: Transforming Student Communication on Social Media",y:2026,s:"Scopus",r:"Low",n:"Social media communication — off-topic"},
+  {t:"Generative AI in Art Education: A Systematic Review of Research Trends, Tool Applications, and Outcomes (2019–2025)",y:2026,s:"Both",r:"Low",n:"Art education + GenAI — domain-specific"},
+  {t:"Understanding the interaction between generative AI and factual knowledge in supporting students' problem-solving",y:2026,s:"Both",r:"Low",n:"Factual knowledge + GenAI — problem-solving focus, not assessment validity"},
+  {t:"From designer to curator: cognitive and creative trade-offs in GenAI-assisted design",y:2026,s:"Scopus",r:"Low",n:"Design creativity — domain-specific"},
+  {t:"Turning the Page: Pre-Class AI-Generated Podcasts Improve Student Outcomes in Ecology and Environmental Biology",y:2026,s:"Both",r:"Low",n:"AI podcasts for biology — domain-specific"},
+  {t:"Feedback Literacy",y:2026,s:"Scopus",r:"Low",n:"Feedback literacy — general concept, no AI angle"},
+  {t:"Using Self-Determination Theory to Explain How Teacher Support Enhances Student Engagement and Higher-Order Thinking in Simulation-Based Learning With GenAI",y:2026,s:"Both",r:"Low",n:"SDT + simulation GenAI — motivation theory focus"},
+  {t:"Experiences of Academics, Graduates, and Undergraduates in Using Generative AI in Research (Un)Ethically and (Ir)Responsibly: A Systematic Review of Qualitative Synthesis",y:2026,s:"Scopus",r:"Low",n:"Ethical AI use in research — ethics focus not validity"},
+  {t:"Fostering undergraduates' critical thinking in digital multimodal composition with generative artificial intelligence",y:2026,s:"Both",r:"Low",n:"Digital multimodal composition — specific format"},
+  {t:"Integrating AI-powered tools into literature review instruction: insights from business and honors research courses",y:2026,s:"Both",r:"Low",n:"Literature review instruction — domain-specific"},
+  {t:"Bridging AI Education and Sustainable Development: Design-Based Research on First-Year Undergraduates' Systems Analysis for Habitat Conservation",y:2026,s:"Scopus",r:"Low",n:"Sustainability + AI — domain-specific"},
+  {t:"Exploring the Use of Prompts and AI-Generated Images to Elicit Explanations in Engineering Education",y:2026,s:"Both",r:"Low",n:"AI image prompts in engineering — domain-specific"},
+  {t:"Use of Generative AI to Enhance Critical Thinking in Public Health Education",y:2026,s:"Both",r:"Low",n:"Public health CT + GenAI — domain-specific"},
+  {t:"Promoting Interdisciplinary Learning With Generative AI Through Self-Regulated Scaffolding",y:2026,s:"Both",r:"Low",n:"Interdisciplinary SRL + GenAI — learning design focus"},
+  {t:"Leveraging artificial intelligence (AI) to enhance student engagement and academic performance in higher education",y:2026,s:"Both",r:"Low",n:"General engagement + performance — no validity focus"},
+  {t:"The effect of metacognitive prompts using generative AI on cognitive load, task performance, and self-efficacy in online self-regulated learning",y:2026,s:"Both",r:"Low",n:"Metacognitive prompts + GenAI — SRL focus"},
+  {t:"The Brat Brain: ChatGPT and the Crisis of Intellectual Effort in Language Education",y:2026,s:"Scopus",r:"Low",n:"Intellectual effort + ChatGPT — language education focus"},
+  {t:"Evaluating the Effects of Personalised Learning on AI-Assisted Design Performance, Creative Self-Efficacy, and Engagement of High- and Low-Performing College Design Students",y:2026,s:"Both",r:"Low",n:"Personalised learning + design — domain-specific"},
+  {t:"Impact of generative AI on university students' digital competences: experimental evidence based on the DigComp framework",y:2026,s:"Both",r:"Low",n:"Digital competences + GenAI — competence framework focus"},
+  {t:"Exploring the role of ChatGPT in artificial intelligence literacy: a study on usage and acceptance among nursing students",y:2026,s:"Both",r:"Low",n:"AI literacy in nursing — domain-specific"},
+  {t:"Effects of Generative AI-Empowered Collaborative Robot Project-Based Learning on Students' Learning Achievements and Higher Order Thinking Tendencies in Professional Training",y:2026,s:"Both",r:"Low",n:"Robot PBL + GenAI — professional training domain"},
+  {t:"Integrating Generative AI into Live Case Studies for Experiential Learning in Operations Management",y:2026,s:"Both",r:"Low",n:"Operations management case studies — domain-specific"},
+  {t:"Analogue Play in the Age of AI: A Scoping Review of Non-Digital Games as Active Learning Strategies in Higher Education",y:2026,s:"Both",r:"Low",n:"Non-digital games — interesting but no AI validity focus"},
+  {t:"INFORMING FOR EQUITY: A SYSTEMIC FRAMEWORK FOR GENAI ASSESSMENT IN RESOURCE-CONSTRAINED HIGHER EDUCATION",y:2026,s:"Scopus",r:"Low",n:"Equity + GenAI assessment — equity focus"},
+  {t:"Timely introduction of AI teaching practices: an auxiliary tool for Chinese proposal writing",y:2026,s:"Scopus",r:"Low",n:"Chinese proposal writing — domain-specific"},
+  {t:"Multidimensional Evaluation of Generative Artificial Intelligence: Perspectives from the Theory of Multiple Intelligences and the 4P's Model of Creativity",y:2026,s:"Both",r:"Low",n:"Multiple intelligences + GenAI — theoretical framework only"},
+  {t:"The effects of critical thinking intervention on reliance behaviors, problem-solving quality, and creativity during human-Generative AI collaborative learning",y:2026,s:"Scopus",r:"Low",n:"CT intervention in human-AI collaboration — CT skill focus"},
+  {t:"AI-Driven Intelligent Feedback System for Enhancing Self-Assessment Accuracy in Higher Education Writing",y:2026,s:"Both",r:"Low",n:"Already rated Medium"},
+  {t:"Optimize to Open: An Exploratory-Experimental Approach to the Computational Optimization of Open Large Language Models for Educational Access",y:2026,s:"WoS",r:"Low",n:"LLM optimization for access — technical/equity focus"},
+  {t:"User profiles and perceptions of artificial intelligence in higher education physics",y:2026,s:"WoS",r:"Low",n:"Physics student AI perceptions — domain-specific"},
+  {t:"From policy frameworks to AI mentoring practice: A structured approach to responsible innovation in architectural education",y:2026,s:"WoS",r:"Low",n:"Architectural education — domain-specific"},
+  {t:"A ChatGPT-supported QIVE model to enhance college students' learning performance, problem-solving and self-efficacy in art appreciation",y:2026,s:"WoS",r:"Low",n:"Art appreciation + ChatGPT — domain-specific"},
+  {t:"Enhancing college students' AI literacy through generative AI use: a mixed-methods investigation",y:2026,s:"WoS",r:"Low",n:"AI literacy — literacy focus"},
+  {t:"ChatGPT in Programming Education: An Empirical Study on Its Impact on Student Performance, Creativity, and Teamwork",y:2026,s:"Both",r:"Low",n:"Programming + ChatGPT — domain-specific"},
+  {t:"Development and Evaluation of a Constructively Aligned Network Traffic Simulation (NTS) Using Generative AI",y:2026,s:"Both",r:"Low",n:"Network simulation + GenAI — very domain-specific"},
+  {t:"ChatGPT vs. DeepSeek: A comparative psychometric evaluation of AI tools in generating multiple-choice questions",y:2025,s:"WoS",r:"Low",n:"MCQ generation comparison — tool comparison, limited validity angle"},
+  {t:"Exercise-Aware higher-order Thinking skills Assessment via fine-tuned large language model",y:2025,s:"Both",r:"Low",n:"Already covered by similar paper"},
+  {t:"Enhancing self-regulated learning and higher-order thinking skills in virtual reality: the impact of ChatGPT-integrated feedback aids",y:2025,s:"Both",r:"Low",n:"VR + ChatGPT — technology-specific"},
+];
+
+// Build combined deduplicated list — prefer higher relevance rating; mark which string(s)
+function buildCombined(a, b) {
+  const relOrder = {High:3, Medium:2, Low:1};
+  const map = {};
+  a.forEach(p => { const k=p.t.toLowerCase(); map[k]={...p, str:"1"}; });
+  b.forEach(p => {
+    const k=p.t.toLowerCase();
+    if (map[k]) {
+      map[k].str="12";
+      if (relOrder[p.r] > relOrder[map[k].r]) { map[k].r=p.r; map[k].n=p.n; }
+    } else {
+      map[k]={...p, str:"2"};
+    }
+  });
+  return Object.values(map);
+}
+
+const DATA = [
+  S1.map(p=>({...p,str:"1"})),
+  S2.map(p=>({...p,str:"2"})),
+  buildCombined(S1,S2)
+];
+
+// ── SORT STATE ────────────────────────────────────────────────────────────────
+const sortState = [{col:'y',dir:-1},{col:'y',dir:-1},{col:'y',dir:-1}];
+const relOrder = {High:3, Medium:2, Low:1};
+
+function sortTable(idx, col) {
+  if (sortState[idx].col === col) sortState[idx].dir *= -1;
+  else { sortState[idx].col=col; sortState[idx].dir = col==='y' ? -1 : 1; }
+  render(idx);
+  const tbl = document.getElementById('t'+idx);
+  tbl.querySelectorAll('th').forEach(th => {
+    th.classList.remove('sorted');
+    th.querySelector('.sort-arrow').textContent='↕';
+  });
+  const colMap={t:0,y:1,s:2,r:3};
+  const th = tbl.querySelectorAll('th')[colMap[col]];
+  th.classList.add('sorted');
+  th.querySelector('.sort-arrow').textContent = sortState[idx].dir===1 ? '↑' : '↓';
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+const srcBadge = s => ({Both:'<span class="badge b-both">Both</span>',Scopus:'<span class="badge b-scopus">Scopus</span>',WoS:'<span class="badge b-wos">WoS</span>'})[s]||s;
+const relBadge = r => `<span class="badge r-${r.toLowerCase()}">${r}</span>`;
+
+function render(idx) {
+  const q   = document.getElementById('s'+idx+'-q').value.toLowerCase();
+  const fs  = document.getElementById('s'+idx+'-src').value;
+  const fr  = document.getElementById('s'+idx+'-rel').value;
+  const fst = idx===2 ? document.getElementById('s2-str').value : 'all';
+
+  let rows = DATA[idx].filter(p => {
+    if (q && !p.t.toLowerCase().includes(q)) return false;
+    if (fs !== 'all' && p.s !== fs) return false;
+    if (fr !== 'all' && p.r !== fr) return false;
+    if (idx===2 && fst !== 'all') {
+      if (fst==='12' && p.str!=='12') return false;
+      if (fst==='1'  && p.str!=='1')  return false;
+      if (fst==='2'  && p.str!=='2')  return false;
+    }
+    return true;
+  });
+
+  // Sort
+  const {col,dir} = sortState[idx];
+  rows.sort((a,b)=>{
+    let va,vb;
+    if (col==='y') {va=parseInt(a.y)||0; vb=parseInt(b.y)||0;}
+    else if (col==='r') {va=relOrder[a.r]||0; vb=relOrder[b.r]||0;}
+    else if (col==='s') {va=a.s; vb=b.s;}
+    else {va=a.t.toLowerCase(); vb=b.t.toLowerCase();}
+    if (va<vb) return -dir;
+    if (va>vb) return dir;
+    return 0;
+  });
+
+  document.getElementById('tbody-'+idx).innerHTML = rows.map(p =>
+    `<tr><td>${p.t}</td><td style="color:#888780;white-space:nowrap">${p.y}</td><td>${srcBadge(p.s)}</td><td>${relBadge(p.r)}</td><td class="note-cell">${p.n}</td></tr>`
+  ).join('');
+  document.getElementById('foot-'+idx).textContent = `Showing ${rows.length} of ${DATA[idx].length} papers`;
+
+  // Update stat cards
+  const allForPanel = DATA[idx];
+  const pfx = 'p'+idx+'-';
+  document.getElementById(pfx+'total').textContent = allForPanel.length;
+  document.getElementById(pfx+'both').textContent  = allForPanel.filter(p=>p.s==='Both').length;
+  document.getElementById(pfx+'high').textContent  = allForPanel.filter(p=>p.r==='High').length;
+  document.getElementById(pfx+'med').textContent   = allForPanel.filter(p=>p.r==='Medium').length;
+}
+
+function switchTab(idx) {
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+}
+
+// Init
+[0,1,2].forEach(i => render(i));
+</script>
+</body>
+</html>
